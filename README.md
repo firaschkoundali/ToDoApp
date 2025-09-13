@@ -1,220 +1,220 @@
-# 🎨 TodoApp - Application de Gestion de Tâches Moderne
+# 🎨 TodoApp - Modern Task Management Application
 
-Une application de gestion de tâches moderne et élégante construite avec Angular 20, Ionic 8 et Firebase, offrant une expérience utilisateur exceptionnelle avec des couleurs vives et un mode sombre.
+A modern and elegant task management application built with Angular 20, Ionic 8, and Firebase, offering an exceptional user experience with vibrant colors and dark mode.
 
-## ✨ Fonctionnalités
+## ✨ Features
 
-### 🎯 Gestion des Tâches
-- ✅ **Création et modification** de tâches avec titre, description et priorité
-- 📅 **Dates d'échéance** pour une meilleure organisation
-- 🏷️ **Système de priorités** (Haute, Moyenne, Faible) avec codes couleur
-- 🔍 **Recherche et filtrage** avancés (Toutes, En cours, Terminées)
-- 🗑️ **Suppression** avec confirmation
+### 🎯 Task Management
+- ✅ **Create and modify** tasks with title, description, and priority
+- 📅 **Due dates** for better organization
+- 🏷️ **Priority system** (High, Medium, Low) with color coding
+- 🔍 **Advanced search and filtering** (All, Pending, Completed)
+- 🗑️ **Delete** with confirmation
 
-### 🎨 Design Moderne
-- 🌈 **Couleurs vives et modernes** avec dégradés attrayants
-- 🌙 **Mode sombre** avec basculement en un clic
-- 📱 **Design responsive** optimisé pour mobile et desktop
-- ✨ **Animations fluides** et transitions élégantes
-- 🎭 **Interface utilisateur intuitive** avec des cartes modernes
+### 🎨 Modern Design
+- 🌈 **Vibrant and modern colors** with attractive gradients
+- 🌙 **Dark mode** with one-click toggle
+- 📱 **Responsive design** optimized for mobile and desktop
+- ✨ **Smooth animations** and elegant transitions
+- 🎭 **Intuitive user interface** with modern cards
 
-### 🔐 Authentification
-- 👤 **Inscription et connexion** sécurisées
-- 🔒 **Authentification Firebase** avec persistance de session
-- 🚪 **Déconnexion** sécurisée
-- 🔄 **Restauration automatique** de session au rafraîchissement
+### 🔐 Authentication
+- 👤 **Secure registration and login**
+- 🔒 **Firebase Authentication** with session persistence
+- 🚪 **Secure logout**
+- 🔄 **Automatic session restoration** on refresh
 
 ### 🚀 Performance
-- ⚡ **Chargement rapide** avec lazy loading
-- 🔄 **Synchronisation temps réel** avec Firestore
-- 📦 **Bundle optimisé** pour des performances maximales
-- 🎯 **Injection context** optimisée pour Angular 20
+- ⚡ **Fast loading** with lazy loading
+- 🔄 **Real-time synchronization** with Firestore
+- 📦 **Optimized bundle** for maximum performance
+- 🎯 **Optimized injection context** for Angular 20
 
-## 🛠️ Technologies Utilisées
+## 🛠️ Technologies Used
 
 ### Frontend
-- **Angular 20** - Framework principal
-- **Ionic 8** - UI Components et navigation
-- **TypeScript** - Langage de programmation
-- **SCSS** - Préprocesseur CSS
-- **RxJS** - Programmation réactive
+- **Angular 20** - Main framework
+- **Ionic 8** - UI Components and navigation
+- **TypeScript** - Programming language
+- **SCSS** - CSS preprocessor
+- **RxJS** - Reactive programming
 
 ### Backend & Services
-- **Firebase Authentication** - Gestion des utilisateurs
-- **Cloud Firestore** - Base de données NoSQL
-- **Firebase Hosting** - Hébergement (optionnel)
+- **Firebase Authentication** - User management
+- **Cloud Firestore** - NoSQL database
+- **Firebase Hosting** - Hosting (optional)
 
-### Outils de Développement
-- **Angular CLI** - Outils de développement
-- **Ionic CLI** - Outils Ionic
-- **Firebase CLI** - Outils Firebase
-- **ESLint** - Linting du code
+### Development Tools
+- **Angular CLI** - Development tools
+- **Ionic CLI** - Ionic tools
+- **Firebase CLI** - Firebase tools
+- **ESLint** - Code linting
 
-## 🚀 Installation et Configuration
+## 🚀 Installation and Setup
 
-### Prérequis
-- Node.js (version 18 ou supérieure)
-- npm ou yarn
-- Compte Firebase
+### Prerequisites
+- Node.js (version 18 or higher)
+- npm or yarn
+- Firebase account
 
-### 1. Cloner le projet
+### 1. Clone the project
 ```bash
-git clone https://github.com/votre-username/todo-app.git
+git clone https://github.com/firaschkoundali/ToDoApp.git
 cd todo-app
 ```
 
-### 2. Installer les dépendances
+### 2. Install dependencies
 ```bash
 npm install
 ```
 
-### 3. Configuration Firebase
-1. Créez un projet sur [Firebase Console](https://console.firebase.google.com/)
-2. Activez Authentication et Firestore
-3. Copiez la configuration Firebase dans `src/environments/environment.ts`:
+### 3. Firebase Configuration
+1. Create a project on [Firebase Console](https://console.firebase.google.com/)
+2. Enable Authentication and Firestore
+3. Copy the Firebase configuration into `src/environments/environment.ts`:
 
 ```typescript
 export const environment = {
   production: false,
   firebase: {
-    apiKey: "votre-api-key",
-    authDomain: "votre-projet.firebaseapp.com",
-    projectId: "votre-projet-id",
-    storageBucket: "votre-projet.appspot.com",
-    messagingSenderId: "votre-sender-id",
-    appId: "votre-app-id"
+    apiKey: "your-api-key",
+    authDomain: "your-project.firebaseapp.com",
+    projectId: "your-project-id",
+    storageBucket: "your-project.appspot.com",
+    messagingSenderId: "your-sender-id",
+    appId: "your-app-id"
   }
 };
 ```
 
-### 4. Déployer les règles Firestore
+### 4. Deploy Firestore rules
 ```bash
 firebase init firestore
 firebase deploy --only firestore:rules
 ```
 
-### 5. Lancer l'application
+### 5. Run the application
 ```bash
-# Mode développement
+# Development mode
 npm start
 
-# Build de production
+# Production build
 npm run build
 ```
 
-## 🎨 Thème et Personnalisation
+## 🎨 Theme and Customization
 
-### Couleurs Principales
-- **Violet vibrant** (#8B5CF6) - Couleur primaire
-- **Bleu électrique** (#06B6D4) - Couleur secondaire
-- **Rose vif** (#EC4899) - Couleur tertiaire
-- **Vert émeraude** (#10B981) - Succès
-- **Ambre** (#F59E0B) - Avertissement
-- **Rouge** (#EF4444) - Danger
+### Main Colors
+- **Vibrant Purple** (#8B5CF6) - Primary color
+- **Electric Blue** (#06B6D4) - Secondary color
+- **Bright Pink** (#EC4899) - Tertiary color
+- **Emerald Green** (#10B981) - Success
+- **Amber** (#F59E0B) - Warning
+- **Red** (#EF4444) - Danger
 
-### Mode Sombre
-Le mode sombre s'active automatiquement selon les préférences système ou manuellement via le bouton dans l'interface.
+### Dark Mode
+Dark mode activates automatically based on system preferences or manually via the button in the interface.
 
-### Personnalisation
-Modifiez `src/theme/variables.scss` pour personnaliser les couleurs et le thème.
+### Customization
+Modify `src/theme/variables.scss` to customize colors and theme.
 
-## 📱 Captures d'Écran
+## 📱 Screenshots
 
-### Écran de Connexion
-- Design moderne avec dégradés
-- Animations fluides
-- Interface intuitive
+### Login Screen
+- Modern design with gradients
+- Smooth animations
+- Intuitive interface
 
-### Liste des Tâches
-- Cartes élégantes avec ombres
-- Codes couleur pour les priorités
-- Recherche et filtrage avancés
+### Task List
+- Elegant cards with shadows
+- Color coding for priorities
+- Advanced search and filtering
 
-### Mode Sombre
-- Interface adaptée pour une utilisation nocturne
-- Contraste optimisé
-- Couleurs apaisantes
+### Dark Mode
+- Interface adapted for nighttime use
+- Optimized contrast
+- Soothing colors
 
-## 🏗️ Architecture du Projet
+## 🏗️ Project Architecture
 
 ```
 src/
 ├── app/
 │   ├── components/
-│   │   └── auth-loading/          # Composant de chargement
+│   │   └── auth-loading/          # Loading component
 │   ├── guards/
-│   │   └── auth.guard.ts          # Guard d'authentification
+│   │   └── auth.guard.ts          # Authentication guard
 │   ├── pages/
-│   │   ├── login/                 # Page de connexion
-│   │   ├── register/              # Page d'inscription
-│   │   ├── todo-list/             # Liste des tâches
-│   │   └── add-todo/              # Ajout/édition de tâche
+│   │   ├── login/                 # Login page
+│   │   ├── register/              # Registration page
+│   │   ├── todo-list/             # Task list
+│   │   └── add-todo/              # Add/edit task
 │   ├── services/
-│   │   ├── auth.service.ts        # Service d'authentification
-│   │   ├── todo.service.ts        # Service des tâches
-│   │   └── theme.service.ts       # Service de thème
+│   │   ├── auth.service.ts        # Authentication service
+│   │   ├── todo.service.ts        # Task service
+│   │   └── theme.service.ts       # Theme service
 │   └── theme/
-│       └── variables.scss         # Variables de thème
-├── environments/                  # Configuration d'environnement
-└── assets/                       # Ressources statiques
+│       └── variables.scss         # Theme variables
+├── environments/                  # Environment configuration
+└── assets/                       # Static resources
 ```
 
-## 🔧 Scripts Disponibles
+## 🔧 Available Scripts
 
 ```bash
-# Développement
-npm start                    # Serveur de développement
-npm run build               # Build de production
-npm run test                # Tests unitaires
-npm run lint                # Linting du code
+# Development
+npm start                    # Development server
+npm run build               # Production build
+npm run test                # Unit tests
+npm run lint                # Code linting
 
 # Firebase
-firebase serve              # Serveur Firebase local
-firebase deploy             # Déploiement Firebase
+firebase serve              # Local Firebase server
+firebase deploy             # Firebase deployment
 ```
 
-## 🌟 Fonctionnalités Avancées
+## 🌟 Advanced Features
 
-### Gestion d'État
-- Utilisation de RxJS pour la gestion réactive des données
-- Observables pour la synchronisation temps réel
-- Gestion optimisée des subscriptions
+### State Management
+- Use of RxJS for reactive data management
+- Observables for real-time synchronization
+- Optimized subscription management
 
 ### Performance
-- Lazy loading des composants
-- Optimisation des bundles
-- Cache intelligent des données
+- Component lazy loading
+- Bundle optimization
+- Smart data caching
 
-### Sécurité
-- Règles Firestore sécurisées
-- Validation côté client et serveur
-- Gestion sécurisée des tokens d'authentification
+### Security
+- Secure Firestore rules
+- Client and server-side validation
+- Secure authentication token management
 
-## 🤝 Contribution
+## 🤝 Contributing
 
-Les contributions sont les bienvenues ! Pour contribuer :
+Contributions are welcome! To contribute:
 
-1. Fork le projet
-2. Créez une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
-3. Committez vos changements (`git commit -m 'Add some AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrez une Pull Request
+1. Fork the project
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## 📄 Licence
+## 📄 License
 
-Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+This project is licensed under the MIT License. See the `LICENSE` file for more details.
 
-## 👨‍💻 Auteur
+## 👨‍💻 Author
 
-Développé avec ❤️ par Firas CHKOUNDALI
+Developed with ❤️ by Firas CHKOUNDALI
 
-## 🙏 Remerciements
+## 🙏 Acknowledgments
 
-- [Angular](https://angular.io/) - Framework web
+- [Angular](https://angular.io/) - Web framework
 - [Ionic](https://ionicframework.com/) - UI Components
 - [Firebase](https://firebase.google.com/) - Backend as a Service
-- [Ionicons](https://ionic.io/ionicons) - Icônes
+- [Ionicons](https://ionic.io/ionicons) - Icons
 
 ---
 
-⭐ N'oubliez pas de donner une étoile si ce projet vous a aidé !
+⭐ Don't forget to give a star if this project helped you!
