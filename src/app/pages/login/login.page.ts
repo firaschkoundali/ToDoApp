@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoadingController, ToastController, IonicModule } from '@ionic/angular';
 import { AuthService } from '../../services/auth';
+import { ThemeService } from '../../services/theme.service';
 import { CommonModule } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -12,12 +14,16 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [IonicModule, CommonModule, ReactiveFormsModule]
 })
-export class LoginPage implements OnInit {
+export class LoginPage implements OnInit, OnDestroy {
   loginForm: FormGroup;
+  isDarkMode: boolean = false;
+  
+  private themeSubscription: Subscription = new Subscription();
 
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
+    private themeService: ThemeService,
     private router: Router,
     private loadingController: LoadingController,
     private toastController: ToastController
@@ -28,7 +34,16 @@ export class LoginPage implements OnInit {
     });
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    // Subscribe to theme changes
+    this.themeSubscription = this.themeService.darkMode$.subscribe(isDark => {
+      this.isDarkMode = isDark;
+    });
+  }
+
+  ngOnDestroy() {
+    this.themeSubscription.unsubscribe();
+  }
 
   async login() {
     if (this.loginForm.valid) {

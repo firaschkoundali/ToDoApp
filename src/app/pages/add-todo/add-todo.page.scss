@@ -91,3 +91,45 @@ ion-textarea {
   --padding-start: 0;
   --padding-end: 0;
 }
+
+// Dark mode styles
+.dark-mode {
+  ion-content {
+    --background: var(--ion-color-surface-dark);
+  }
+
+  .header-section {
+    background: var(--ion-color-surface-dark);
+    border: 1px solid var(--ion-color-border-dark);
+  }
+
+  .header-section h1 {
+    color: var(--ion-color-text-dark);
+  }
+
+  .header-section p {
+    color: var(--ion-color-medium);
+  }
+
+  ion-item {
+    --background: var(--ion-color-surface-dark);
+    --border-color: var(--ion-color-border-dark);
+    --color: var(--ion-color-text-dark);
+  }
+
+  .error-message {
+    color: var(--ion-color-danger);
+  }
+
+  ion-select {
+    --color: var(--ion-color-text-dark);
+  }
+
+  ion-datetime {
+    --color: var(--ion-color-text-dark);
+  }
+
+  ion-textarea {
+    --color: var(--ion-color-text-dark);
+  }
+}

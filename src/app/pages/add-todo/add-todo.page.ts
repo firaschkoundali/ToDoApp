@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { LoadingController, ToastController, IonicModule } from '@ionic/angular';
 import { AuthService } from '../../services/auth';
 import { TodoService, Todo } from '../../services/todo';
+import { ThemeService } from '../../services/theme.service';
 import { CommonModule } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-add-todo',
@@ -13,16 +15,20 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [IonicModule, CommonModule, ReactiveFormsModule]
 })
-export class AddTodoPage implements OnInit {
+export class AddTodoPage implements OnInit, OnDestroy {
   todoForm: FormGroup;
   isEditMode = false;
   todoId: string | null = null;
   currentUser: any = null;
+  isDarkMode: boolean = false;
+  
+  private themeSubscription: Subscription = new Subscription();
 
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
     private todoService: TodoService,
+    private themeService: ThemeService,
     private router: Router,
     private route: ActivatedRoute,
     private loadingController: LoadingController,
@@ -45,6 +51,11 @@ export class AddTodoPage implements OnInit {
       }
     });
     
+    // Subscribe to theme changes
+    this.themeSubscription = this.themeService.darkMode$.subscribe(isDark => {
+      this.isDarkMode = isDark;
+    });
+    
     // Check if we're editing an existing todo
     this.route.queryParams.subscribe(params => {
       if (params['id']) {
@@ -55,6 +66,10 @@ export class AddTodoPage implements OnInit {
         }
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.themeSubscription.unsubscribe();
   }
 
   async loadTodoForEdit() {
