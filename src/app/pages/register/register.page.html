@@ -1,0 +1,85 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Register
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="register-container">
+    <div class="logo-section">
+      <ion-icon name="person-add" size="large" color="primary"></ion-icon>
+      <h1>Create Account</h1>
+      <p>Join us to start managing your tasks</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+      <ion-item>
+        <ion-label position="stacked">Full Name</ion-label>
+        <ion-input 
+          type="text" 
+          formControlName="displayName"
+          placeholder="Enter your full name">
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('displayName')?.invalid && registerForm.get('displayName')?.touched" class="error-message">
+        <small>Please enter your full name (at least 2 characters)</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input 
+          type="email" 
+          formControlName="email"
+          placeholder="Enter your email">
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-message">
+        <small>Please enter a valid email</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input 
+          type="password" 
+          formControlName="password"
+          placeholder="Enter your password">
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="error-message">
+        <small>Password must be at least 6 characters</small>
+      </div>
+
+      <ion-item>
+        <ion-label position="stacked">Confirm Password</ion-label>
+        <ion-input 
+          type="password" 
+          formControlName="confirmPassword"
+          placeholder="Confirm your password">
+        </ion-input>
+      </ion-item>
+      <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched" class="error-message">
+        <small *ngIf="registerForm.get('confirmPassword')?.errors?.['passwordMismatch']">Passwords do not match</small>
+        <small *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Please confirm your password</small>
+      </div>
+
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        [disabled]="registerForm.invalid"
+        class="ion-margin-top">
+        Create Account
+      </ion-button>
+    </form>
+
+    <div class="login-section">
+      <p>Already have an account?</p>
+      <ion-button 
+        fill="clear" 
+        (click)="goToLogin()">
+        Sign In
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

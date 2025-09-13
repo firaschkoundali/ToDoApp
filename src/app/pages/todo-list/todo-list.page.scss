@@ -1,0 +1,369 @@
+// Header styles
+.custom-header {
+  --background: var(--ion-background-gradient);
+  --color: white;
+}
+
+.custom-toolbar {
+  --background: transparent;
+  --color: white;
+  padding: 8px 16px;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.title-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-small {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.header-icon {
+  font-size: 20px;
+  color: white;
+}
+
+.theme-toggle, .logout-button {
+  --color: white;
+  --background: rgba(255, 255, 255, 0.1);
+  --border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 0 4px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover, .logout-button:hover {
+  --background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.theme-icon {
+  font-size: 18px;
+}
+
+// Content styles
+ion-content {
+  --background: var(--ion-color-light);
+}
+
+.search-filter-section {
+  margin-bottom: 24px;
+  padding: 0 4px;
+  
+  ion-searchbar {
+    --background: var(--ion-color-surface);
+    --border-radius: var(--ion-border-radius-medium);
+    --box-shadow: var(--ion-shadow-light);
+    --color: var(--ion-color-text);
+    --placeholder-color: var(--ion-color-medium);
+    margin-bottom: 16px;
+    padding: 8px 0;
+  }
+  
+  ion-segment {
+    --background: var(--ion-color-surface);
+    --border-radius: var(--ion-border-radius-medium);
+    --box-shadow: var(--ion-shadow-light);
+    padding: 4px;
+  }
+
+  ion-segment-button {
+    --color: var(--ion-color-medium);
+    --color-checked: var(--ion-color-primary);
+    --background-checked: var(--ion-color-primary);
+    --border-radius: var(--ion-border-radius-small);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 24px 16px;
+  background: var(--ion-background-gradient);
+  border-radius: var(--ion-border-radius-large);
+  box-shadow: var(--ion-shadow-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-section h2 {
+  margin: 0 0 8px 0;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.todo-list {
+  .todo-card {
+    margin-bottom: 16px;
+    border-radius: var(--ion-border-radius-large);
+    box-shadow: var(--ion-shadow-light);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    background: var(--ion-color-surface);
+    border: 1px solid var(--ion-color-border);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ion-shadow-medium);
+    }
+  }
+
+  .todo-content {
+    padding: 20px;
+  }
+
+  .todo-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .todo-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ion-color-text);
+    margin: 0;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .todo-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 12px;
+  }
+
+  .action-button {
+    --color: var(--ion-color-medium);
+    --background: transparent;
+    --border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    transition: all 0.3s ease;
+  }
+
+  .action-button:hover {
+    --color: var(--ion-color-primary);
+    --background: var(--ion-color-primary-tint);
+    transform: scale(1.1);
+  }
+
+  .todo-description {
+    color: var(--ion-color-medium);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+  }
+
+  .todo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .priority-chip {
+    --background: var(--ion-color-primary-tint);
+    --color: var(--ion-color-primary);
+    font-size: 12px;
+    font-weight: 600;
+    height: 28px;
+    border-radius: 14px;
+    padding: 0 12px;
+  }
+
+  .todo-date {
+    color: var(--ion-color-medium);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .todo-checkbox {
+    --size: 24px;
+    --border-radius: 50%;
+    --border-width: 2px;
+    --border-color: var(--ion-color-primary);
+    --checkmark-color: white;
+    --background-checked: var(--ion-color-primary);
+    margin-right: 16px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  
+  .empty-icon {
+    font-size: 80px;
+    color: var(--ion-color-medium);
+    margin-bottom: 24px;
+    opacity: 0.5;
+  }
+
+  .empty-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ion-color-text);
+    margin: 0 0 12px 0;
+  }
+
+  .empty-message {
+    color: var(--ion-color-medium);
+    font-size: 16px;
+    margin: 0 0 32px 0;
+    line-height: 1.5;
+  }
+
+  .add-button {
+    --background: var(--ion-background-gradient);
+    --color: white;
+    --border-radius: var(--ion-border-radius-medium);
+    --box-shadow: var(--ion-shadow-medium);
+    height: 48px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .add-button:hover {
+    transform: translateY(-2px);
+    --box-shadow: var(--ion-shadow-large);
+  }
+}
+
+.fab-button {
+  --background: var(--ion-background-gradient);
+  --color: white;
+  --box-shadow: var(--ion-shadow-large);
+  width: 56px;
+  height: 56px;
+  transition: all 0.3s ease;
+}
+
+.fab-button:hover {
+  transform: scale(1.1);
+  --box-shadow: var(--ion-shadow-large);
+}
+
+// Priority colors
+.priority-high {
+  --background: var(--ion-color-danger-tint);
+  --color: var(--ion-color-danger);
+}
+
+.priority-medium {
+  --background: var(--ion-color-warning-tint);
+  --color: var(--ion-color-warning);
+}
+
+.priority-low {
+  --background: var(--ion-color-success-tint);
+  --color: var(--ion-color-success);
+}
+
+// Dark mode styles
+.dark-mode {
+  ion-content {
+    --background: var(--ion-color-surface-dark);
+  }
+
+  .search-filter-section {
+    ion-searchbar {
+      --background: var(--ion-color-surface-dark);
+      --color: var(--ion-color-text-dark);
+    }
+
+    ion-segment {
+      --background: var(--ion-color-surface-dark);
+    }
+  }
+
+  .todo-list .todo-card {
+    background: var(--ion-color-surface-dark);
+    border-color: var(--ion-color-border-dark);
+  }
+
+  .todo-list .todo-title {
+    color: var(--ion-color-text-dark);
+  }
+
+  .empty-state .empty-title {
+    color: var(--ion-color-text-dark);
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .todo-list .todo-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-section {
+    padding: 20px 16px;
+  }
+
+  .welcome-section h2 {
+    font-size: 20px;
+  }
+}

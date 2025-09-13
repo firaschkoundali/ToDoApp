@@ -1,0 +1,102 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{ isEditMode ? 'Edit Todo' : 'Add Todo' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="form-container">
+    <div class="header-section">
+      <ion-icon 
+        [name]="isEditMode ? 'create-outline' : 'add-circle-outline'" 
+        size="large" 
+        color="primary">
+      </ion-icon>
+      <h1>{{ isEditMode ? 'Edit Todo' : 'Create New Todo' }}</h1>
+      <p>{{ isEditMode ? 'Update your todo details' : 'Add a new task to your list' }}</p>
+    </div>
+
+    <form [formGroup]="todoForm" (ngSubmit)="saveTodo()">
+      <!-- Title Field -->
+      <ion-item>
+        <ion-label position="stacked">Title *</ion-label>
+        <ion-input 
+          type="text" 
+          formControlName="title"
+          placeholder="Enter todo title"
+          [class.ion-invalid]="todoForm.get('title')?.invalid && todoForm.get('title')?.touched">
+        </ion-input>
+      </ion-item>
+      <div *ngIf="todoForm.get('title')?.invalid && todoForm.get('title')?.touched" class="error-message">
+        <small>Title is required</small>
+      </div>
+
+      <!-- Description Field -->
+      <ion-item>
+        <ion-label position="stacked">Description</ion-label>
+        <ion-textarea 
+          formControlName="description"
+          placeholder="Enter todo description (optional)"
+          rows="3">
+        </ion-textarea>
+      </ion-item>
+
+      <!-- Priority Field -->
+      <ion-item>
+        <ion-label position="stacked">Priority *</ion-label>
+        <ion-select formControlName="priority" placeholder="Select priority">
+          <ion-select-option value="low">
+            <ion-icon name="arrow-down" color="success"></ion-icon>
+            Low Priority
+          </ion-select-option>
+          <ion-select-option value="medium">
+            <ion-icon name="remove" color="warning"></ion-icon>
+            Medium Priority
+          </ion-select-option>
+          <ion-select-option value="high">
+            <ion-icon name="arrow-up" color="danger"></ion-icon>
+            High Priority
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Due Date Field -->
+      <ion-item>
+        <ion-label position="stacked">Due Date</ion-label>
+        <ion-datetime 
+          formControlName="dueDate"
+          presentation="date"
+          placeholder="Select due date (optional)">
+        </ion-datetime>
+      </ion-item>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          [disabled]="todoForm.invalid"
+          class="save-button">
+          <ion-icon name="checkmark" slot="start"></ion-icon>
+          {{ isEditMode ? 'Update Todo' : 'Create Todo' }}
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          (click)="cancel()"
+          class="cancel-button">
+          <ion-icon name="close" slot="start"></ion-icon>
+          Cancel
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

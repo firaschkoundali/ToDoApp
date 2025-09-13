@@ -1,0 +1,100 @@
+<ion-header [translucent]="true" class="custom-header">
+  <ion-toolbar class="custom-toolbar">
+    <ion-title class="header-title">
+      <div class="title-content">
+        <div class="logo-small">
+          <ion-icon name="checkmark-circle" class="header-icon"></ion-icon>
+        </div>
+        <span>Mes Tâches</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleDarkMode()" class="theme-toggle">
+        <ion-icon [name]="isDarkMode ? 'sunny' : 'moon'" class="theme-icon"></ion-icon>
+      </ion-button>
+      <ion-button (click)="signOut()" class="logout-button">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Search and Filter Section -->
+  <div class="search-filter-section">
+    <ion-searchbar 
+      placeholder="Search todos..." 
+      (ionInput)="onSearchChange($event)"
+      show-clear-button="focus">
+    </ion-searchbar>
+    
+    <ion-segment (ionChange)="onFilterChange($event)" value="all">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pending">
+        <ion-label>Pending</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="completed">
+        <ion-label>Completed</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Welcome Message -->
+  <div class="welcome-section" *ngIf="currentUser">
+    <h2>Welcome back, {{ currentUser.displayName || 'User' }}!</h2>
+    <p>You have {{ filteredTodos.length }} {{ filterType === 'all' ? 'total' : filterType }} todos</p>
+  </div>
+
+  <!-- Todo List -->
+  <div class="todo-list" *ngIf="filteredTodos.length > 0">
+    <ion-card *ngFor="let todo of filteredTodos" class="todo-card" [class.completed]="todo.completed">
+      <ion-card-content>
+        <div class="todo-header">
+          <ion-checkbox 
+            [checked]="todo.completed" 
+            (ionChange)="toggleTodo(todo)"
+            class="todo-checkbox">
+          </ion-checkbox>
+          <div class="todo-content">
+            <h3 class="todo-title" [class.strikethrough]="todo.completed">{{ todo.title }}</h3>
+            <p class="todo-description" *ngIf="todo.description">{{ todo.description }}</p>
+            <div class="todo-meta">
+              <ion-chip [color]="getPriorityColor(todo.priority)" class="priority-chip">
+                <ion-icon [name]="getPriorityIcon(todo.priority)"></ion-icon>
+                <ion-label>{{ todo.priority | titlecase }}</ion-label>
+              </ion-chip>
+              <span class="todo-date">{{ todo.createdAt | date:'short' }}</span>
+            </div>
+          </div>
+          <div class="todo-actions">
+            <ion-button fill="clear" size="small" (click)="editTodo(todo)">
+              <ion-icon name="create-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" (click)="deleteTodo(todo)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="filteredTodos.length === 0">
+    <ion-icon name="checkmark-done-outline" size="large"></ion-icon>
+    <h3>No todos found</h3>
+    <p *ngIf="searchTerm">Try adjusting your search terms</p>
+    <p *ngIf="!searchTerm && filterType === 'all'">Start by adding your first todo!</p>
+    <p *ngIf="!searchTerm && filterType === 'pending'">All todos are completed! Great job!</p>
+    <p *ngIf="!searchTerm && filterType === 'completed'">No completed todos yet</p>
+  </div>
+
+  <!-- Floating Action Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="goToAddTodo()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

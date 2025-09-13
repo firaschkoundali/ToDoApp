@@ -1,0 +1,79 @@
+<ion-content class="login-content">
+  <div class="background-decoration">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="header-section">
+      <div class="logo-container">
+        <div class="logo">
+          <ion-icon name="checkmark-circle" class="logo-icon"></ion-icon>
+        </div>
+        <h1 class="app-title">TodoApp</h1>
+        <p class="app-subtitle">Organisez vos tâches avec style</p>
+      </div>
+    </div>
+
+    <div class="form-container">
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <div class="input-group">
+          <ion-item class="custom-input">
+            <ion-icon name="mail" slot="start" class="input-icon"></ion-icon>
+            <ion-input 
+              type="email" 
+              formControlName="email"
+              placeholder="Votre email"
+              class="custom-input-field">
+            </ion-input>
+          </ion-item>
+          <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error-message">
+            <ion-icon name="alert-circle" class="error-icon"></ion-icon>
+            <span>Veuillez entrer un email valide</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <ion-item class="custom-input">
+            <ion-icon name="lock-closed" slot="start" class="input-icon"></ion-icon>
+            <ion-input 
+              type="password" 
+              formControlName="password"
+              placeholder="Votre mot de passe"
+              class="custom-input-field">
+            </ion-input>
+          </ion-item>
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-message">
+            <ion-icon name="alert-circle" class="error-icon"></ion-icon>
+            <span>Le mot de passe doit contenir au moins 6 caractères</span>
+          </div>
+        </div>
+
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          [disabled]="loginForm.invalid"
+          class="login-button">
+          <ion-icon name="log-in" slot="start"></ion-icon>
+          Se connecter
+        </ion-button>
+      </form>
+
+      <div class="divider">
+        <span>ou</span>
+      </div>
+
+      <div class="register-section">
+        <p class="register-text">Pas encore de compte ?</p>
+        <ion-button 
+          fill="outline" 
+          (click)="goToRegister()"
+          class="register-button">
+          <ion-icon name="person-add" slot="start"></ion-icon>
+          S'inscrire
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
